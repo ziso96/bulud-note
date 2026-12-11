@@ -1,0 +1,4 @@
+# Notes: one note (with pasted images) can be up to ~12 MB encrypted
+<IfModule php_module>
+    php_value post_max_size 20M
+</IfModule>

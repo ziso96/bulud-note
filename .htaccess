@@ -1,0 +1,6 @@
+Options -Indexes
+# Code, database and the schema are not served to the browser
+RedirectMatch 404 ^.*/(includes|storage|tests|docs/.*\.md)(/|$)
+<FilesMatch "^(config(\.example)?\.php|schema\.sql|router\.php|composer\.(json|lock)|\.env.*)$">
+    Require all denied
+</FilesMatch>

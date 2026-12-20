@@ -19,7 +19,8 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const lower = s => String(s || '').toLocaleLowerCase('az');
+    // For search: I, İ, ı and i count as the same letter, so "INVOICE" finds "invoice"
+    const lower = s => String(s || '').replace(/[Iİı]/g, 'i').toLowerCase();
     // Date with month names
     const MON = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avq', 'sen', 'okt', 'noy', 'dek'];
     const azDate = iso => { const d = new Date(iso); return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };

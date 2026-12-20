@@ -105,6 +105,13 @@ function db(): PDO
     return $pdo;
 }
 
+/* ---------------- Security headers ---------------- */
+if (PHP_SAPI !== 'cli') {
+    header('X-Content-Type-Options: nosniff');
+    header("Content-Security-Policy: frame-ancestors 'self'");   // other sites cannot put the app in a frame (clickjacking)
+    header('Referrer-Policy: same-origin');
+}
+
 /* ---------------- Session and CSRF ---------------- */
 if (PHP_SAPI !== 'cli' && session_status() !== PHP_SESSION_ACTIVE && !defined('APP_NO_SESSION')) {
     $sessDir = APP_STORAGE . '/sessions';

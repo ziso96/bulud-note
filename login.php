@@ -53,7 +53,7 @@ $accent = APP_MODULE['color'];
 $demo = demo_user_id() > 0;
 ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
     <?php require __DIR__ . '/includes/head.php'; ?>
     <title><?= $mode === 'register' ? 'Create an account' : 'Sign in' ?> — <?= e(APP_NAME) ?></title>

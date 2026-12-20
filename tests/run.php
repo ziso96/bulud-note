@@ -14,6 +14,9 @@ try {
     T::ok($s === 302 && str_contains($h['location'] ?? '', 'login.php'), 'app page sends guests to login');
     T::eq(401, T::json('GET', 'api/notes.php?action=state')['_status'], 'API answers 401 without a session');
     foreach (['storage/app.sqlite', 'includes/app.php', 'schema.sql'] as $p) T::eq(404, T::http('GET', $p)[0], "$p is not served");
+    [, $h] = T::http('GET', 'login.php');
+    T::eq('nosniff', $h['x-content-type-options'] ?? null, 'MIME sniffing is off');
+    T::ok(str_contains($h['content-security-policy'] ?? '', "frame-ancestors 'self'"), 'other sites cannot frame the app');
 
     echo "Account\n";
     $csrf = T::login('ana@example.test', 'correct-horse', true);

@@ -12,8 +12,6 @@ This is the **Note** module of [./bulud](https://bulud.site), taken out as a sta
 |---|---|---|
 | ![Unlock](docs/lock.png) | ![Editor](docs/editor.png) | ![Light theme](docs/screenshot-light.png) |
 
-> The interface is in Azerbaijani, the language of the platform it was built for.
-
 ## Demo account
 
 | | |
@@ -56,7 +54,7 @@ The server stores only the wrapped keys (`note_keys`) and ciphertext (`notes`, `
 |---|---|
 | Backend | Plain PHP 8.2+, PDO, one JSON endpoint: [`api/notes.php`](api/notes.php) |
 | Database | SQLite, created on the first request from [`schema.sql`](schema.sql); foreign keys with `ON DELETE CASCADE / SET NULL` |
-| Security | Session cookies (`HttpOnly`, `SameSite=Lax`), CSRF token on every POST, `password_hash`, sign-in throttling, per-user ownership checks on every query |
+| Security | Session cookies (`HttpOnly`, `SameSite=Lax`), CSRF token on every POST, `password_hash`, sign-in throttling, per-user ownership checks on every query, headers against framing and MIME sniffing |
 | Storage quota | Per-user limit (`quota_mb`); a save that would exceed it is refused with HTTP 413 |
 | Frontend | Vanilla JavaScript (no framework, no build step), CSS custom properties for the themes |
 | Tests | [`tests/run.php`](tests/run.php): integration tests over real HTTP against PHP's built-in server and a throw-away database; run on PHP 8.2–8.4 in GitHub Actions |

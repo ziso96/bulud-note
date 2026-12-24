@@ -7,7 +7,7 @@ $c = fn(string $s) => base64_encode($s);           // stand-in for browser-side 
 $keys = ['salt' => $c(random_bytes(16)), 'iterations' => 600000, 'wrapped_pass' => $c(random_bytes(60)),
     'recovery_salt' => $c(random_bytes(16)), 'wrapped_recovery' => $c(random_bytes(60))];
 
-T::start();
+T::start(demo: true);
 try {
     echo "Pages and access\n";
     [$s, $h] = T::http('GET', '');
@@ -111,6 +111,22 @@ try {
     T::ok(str_contains($body, 'Wait'), 'five wrong passwords → a wait');
     [$s, , $body] = T::http('POST', 'login.php', ['_csrf' => $m[1], 'm' => 'login', 'email' => 'ana@example.test', 'password' => 'correct-horse']);
     T::ok($s === 200 && str_contains($body, 'Wait'), 'even the right password waits until the block ends');
+
+    echo "Demo account is off by default\n";
+    T::stop();
+    T::forget();
+    T::start();
+    [, , $page] = T::http('GET', 'login.php');
+    T::ok(!str_contains($page, 'demo@note.test') && !str_contains($page, 'demo-password'), 'a new installation does not offer the demo account');
+    $pdo = new PDO('sqlite:' . T::$db);
+    T::eq(0, (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn(), 'and does not create it');
+    $pdo->prepare('INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)')
+        ->execute(['Demo User', 'demo@note.test', password_hash('demo-password', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
+    $pdo = null;
+    [, , $page] = T::http('GET', 'login.php');
+    preg_match('/name="_csrf" value="([^"]+)"/', $page, $m);
+    [$s, , $body] = T::http('POST', 'login.php', ['_csrf' => $m[1], 'm' => 'login', 'email' => 'demo@note.test', 'password' => 'demo-password']);
+    T::ok($s === 200 && str_contains($body, 'Wrong email or password'), 'a demo account left in an older database cannot sign in');
 } catch (Throwable $e) {
     T::ok(false, 'unexpected: ' . $e->getMessage());
 }

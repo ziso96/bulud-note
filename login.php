@@ -39,7 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $st = db()->prepare('SELECT id, password_hash FROM users WHERE email = ?');
         $st->execute([$email]);
         $row = $st->fetch();
-        if ($row && password_verify($pass, $row['password_hash'])) {
+        // The published demo password never works while the demo is off, even if an older database still holds the account
+        $demoOff = !demo_enabled() && $email === DEMO_ACCOUNT['email'] && $pass === DEMO_ACCOUNT['password'];
+        if ($row && !$demoOff && password_verify($pass, $row['password_hash'])) {
             login_wait(false);
             login_user((int) $row['id'], $row['password_hash']);
             header('Location: ' . url());

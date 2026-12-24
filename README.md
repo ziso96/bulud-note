@@ -20,7 +20,7 @@ This is the **Note** module of [./bulud](https://bulud.site), taken out as a sta
 | Password | `demo-password` |
 | Note password | `demo-notes` (unlocks the encrypted notes) |
 
-The demo account is created with a new database and shown on the sign-in page, with a one-click **"Sign in with the demo account"** button. Its notes are encrypted on the server exactly as the browser would do it, so the demo shows the real thing. Set `'demo' => false` in `config.php` for a real installation.
+The demo account is **off by default**, because its password is public. To try it, set `'demo' => true` in `config.php` (copy `config.example.php`) or the environment variable `APP_DEMO=1` before the first run. It is then created with a new database and shown on the sign-in page, with a one-click **"Sign in with the demo account"** button. Its notes are encrypted on the server exactly as the browser would do it, so the demo shows the real thing. Leave it off for a real installation.
 
 The app has **its own accounts** (the `users` table in its SQLite database): it is not connected to bulud.site or any other sign-in.
 
@@ -79,7 +79,7 @@ cd bulud-note
 php -S localhost:8000 router.php
 ```
 
-Open http://localhost:8000 and sign in with the demo account, or create your own account and choose a note password. The database appears in `storage/app.sqlite`.
+Open http://localhost:8000 and create your account, then choose a note password (or turn on the demo account, see above). The database appears in `storage/app.sqlite`.
 
 Under **Apache** the folder works as it is (also in a sub-folder): `.htaccess` keeps `includes/`, `storage/` and the schema private. To change the app name, quota or time zone, copy `config.example.php` to `config.php`.
 

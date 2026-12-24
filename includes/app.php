@@ -18,7 +18,7 @@ $GLOBALS['APP_CONFIG'] = array_replace([
     'quota_mb'   => 100,                        // storage limit per user
     'timezone'   => 'UTC',
     'allow_register' => true,
-    'demo'       => getenv('APP_DEMO') !== '0',   // create and show the demo account
+    'demo'       => getenv('APP_DEMO') === '1',   // create and show the demo account (public password, so off by default)
 ], is_file(APP_ROOT . '/config.php') ? (array) require APP_ROOT . '/config.php' : []);
 
 function config(string $key): mixed

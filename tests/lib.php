@@ -13,7 +13,7 @@ final class T
     public static string $dir = '';
     private static array $cookies = [];
 
-    public static function start(): void
+    public static function start(bool $demo = false): void
     {
         $port = random_int(20000, 40000);
         self::$dir = sys_get_temp_dir() . '/bulud-test-' . bin2hex(random_bytes(4));
@@ -22,6 +22,8 @@ final class T
         $root = realpath(__DIR__ . '/..');
         $null = PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null';   // the server logs every request; an unread pipe would fill up and stall it
         $env = array_merge(getenv(), ['APP_STORAGE_DIR' => self::$dir]);
+        unset($env['APP_DEMO']);                 // the default is what a new installation gets
+        if ($demo) $env['APP_DEMO'] = '1';
         self::$proc = proc_open([PHP_BINARY, '-S', "127.0.0.1:$port", '-t', $root, $root . '/router.php'], [['pipe', 'r'], ['file', $null, 'w'], ['file', $null, 'w']], $pipes, $root, $env);
         self::$base = "http://127.0.0.1:$port/";
         for ($i = 0; $i < 50; $i++) {

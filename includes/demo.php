@@ -1,5 +1,5 @@
 <?php
-// Demo account, created automatically with a new database (config 'demo' => false turns it off).
+// Demo account, created with a new database only when config 'demo' is true (or APP_DEMO=1). Off by default: its password is public.
 // The notes are encrypted here exactly as the browser does it (assets/js/notes.js):
 //   PBKDF2-SHA256 (600 000 iterations) → key-encryption key → wraps a random AES-256-GCM data key;
 //   every note / notebook / tag name: JSON → AES-GCM (random 12-byte IV) → base64(iv | ciphertext | tag).

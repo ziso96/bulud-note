@@ -7,5 +7,5 @@ return [
     'quota_mb'       => 100,                           // storage limit per user (encrypted notes count against it)
     'timezone'       => 'UTC',
     'allow_register' => true,                          // false = only the first account can be created
-    'demo'           => true,                          // demo account (shown on the sign-in page); false for a real installation
+    'demo'           => false,                         // true = create a demo account with a public password (only for trying the app out)
 ];
